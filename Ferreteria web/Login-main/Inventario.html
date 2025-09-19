@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventario - Ferretería Los Almendros</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+  <!-- Barra de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Ferretería Los Almendros</a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item">
+            <a class="nav-link active" href="inventario.html">📦 Inventario</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="facturacion.html">🧾 Facturación</a>
+          </li>
+        </ul>
+
+        <!-- Botón modo oscuro -->
+        <button class="btn btn-outline-light me-3" onclick="toggleDarkMode()">
+          <i class="bi bi-moon"></i>
+        </button>
+
+        <!-- Menú usuario -->
+        <div class="dropdown">
+          <button class="btn btn-outline-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle"></i> <span id="usernameDisplay">Usuario</span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">Perfil</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item text-danger" href="index.html">Cerrar Sesión</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido -->
+  <div class="container py-5">
+    <h1 class="text-center mb-4"> Inventario </h1>
+
+    <!-- Botón para añadir nuevo producto -->
+    <div class="mb-3 text-end">
+      <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#modalProducto" onclick="nuevoProducto()">
+          Agregar Producto
+      </button>
+    </div>
+
+    <!-- Tabla de inventario -->
+    <div class="table-responsive">
+      <table class="table table-bordered table-hover table-striped text-center align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Nombre</th>
+            <th>Categoría</th>
+            <th>Descripción</th>
+            <th>Cantidad</th>
+            <th>Precio de Venta (COL)</th>
+            <th>Precio de Negocio (COL)</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tablaInventario">
+          <!-- Productos cargados desde MySQL -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Modal para agregar/editar producto -->
+  <div class="modal fade" id="modalProducto" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form id="formProducto">
+          <div class="modal-header">
+            <h5 class="modal-title" id="modalTitulo">Agregar Producto</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" id="productoId">
+            <div class="mb-3">
+              <label class="form-label">Nombre</label>
+              <input type="text" id="nombre" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Categoría</label>
+              <input type="text" id="categoria" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Descripción</label>
+              <input type="text" id="descripcion" class="form-control">
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Cantidad</label>
+              <input type="number" id="cantidad" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Precio de Venta</label>
+              <input type="number" step="0.01" id="precio_venta" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Precio de Negocio</label>
+              <input type="number" step="0.01" id="precio_negocio" class="form-control" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Guardar</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="inventario.js"></script>
+  <script>
+    // Modo oscuro
+    function toggleDarkMode() {
+      document.body.classList.toggle("bg-dark");
+      document.body.classList.toggle("text-light");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Django>=4.2
+djangorestframework
+mysqlclient
+reportlab
+django-cors-headers
+python-dotenv
+django-storages
+boto3
+# si usas Google Cloud Storage:
+google-cloud-storage
