@@ -1,0 +1,142 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6fa;
+}
+
+h1 {
+  margin-top: 0;
+}
+
+/* Contenido principal */
+.content {
+  margin-left: 250px;
+  padding: 20px;
+  transition: margin-left 0.3s ease;
+}
+
+.content.expandido {
+  margin-left: 0;
+}
+
+/* ==== SIDEBAR MODERNA ==== */
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #170322, #1e40af);
+  color: white;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  transition: transform 0.3s ease, background 0.3s ease;
+  z-index: 999;
+  box-shadow: 3px 0 10px rgba(145, 1, 241, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 20px;
+}
+
+.sidebar h2 {
+  font-size: 1.6em;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+  text-align: center;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+  width: 80%;
+  padding-bottom: 10px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  width: 100%;
+}
+
+.sidebar ul li {
+  margin: 10px 0;
+  width: 100%;
+}
+
+.sidebar ul li a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: #e0e7ff;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.sidebar ul li a:hover {
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  transform: translateX(5px);
+}
+
+/* Estado oculta */
+.sidebar.oculta {
+  transform: translateX(-250px);
+}
+
+/* ==== BOTÓN TOGGLE ==== */
+.toggle-btn {
+  position: fixed;
+  top: 15px;
+  left: 270px;
+  background: #6d28d9;
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 10px 15px;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-btn:hover {
+  background: #7c3aed;
+  transform: scale(1.08);
+}
+
+.sidebar.oculta + .toggle-btn {
+  left: 20px;
+}
+
+/* ==== FORMULARIO ==== */
+form {
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+form input,
+form button {
+  padding: 8px;
+  font-size: 14px;
+}
+
+/* ==== TABLA ==== */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: rgb(202, 202, 202);
+}
+
+table th,
+table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+table th {
+  background: #c200fd;
+  color: rgb(253, 253, 253);
+}

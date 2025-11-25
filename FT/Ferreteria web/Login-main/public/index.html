@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Ferretería</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="flip-card">
+      <div class="flip-card-inner">
+        <div class="flip-card-front">
+          <form id="loginForm">
+            <h1 style="color: black; text-align: center;">Login</h1>
+            <input type="text" id="username" placeholder="Usuario" required>
+            <input type="password" id="password" placeholder="Contraseña" required>
+            
+            <div style="position: relative;">
+              <input type="checkbox" id="rememberPassword">
+              <label for="rememberPassword">Recordar contraseña</label>
+              <div class="password-toggle" onclick="togglePasswordVisibility()">
+                <i class="far fa-eye" id="togglePassword"></i>
+              </div>
+            </div>
+            <button type="submit">Ingresar</button>
+            <p id="loginError" style="color:red; text-align:center; font-size:14px;"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="scripts.js"></script>
+</body>
+</html>

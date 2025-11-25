@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas - Ferretería</title>
+  <link rel="stylesheet" href="inventario.css"> <!-- reutiliza tu CSS -->
+  <style>
+    .btn-descargar {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .btn-descargar:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <!-- Barra lateral -->
+  <div class="sidebar" id="sidebar">
+    <h2>Ferretería</h2>
+    <ul>
+      <li><a href="inventario.html">📦 Inventario</a></li>
+      <li><a href="ventas.html" class="active">💰 Ventas</a></li>
+      <li><a href="facturas.html">🧾 Facturas</a></li>
+      <li><a href="index.html">🚪 Cerrar sesión</a></li>
+    </ul>
+  </div>
+
+  <!-- Botón toggle -->
+  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
+
+  <!-- Contenido -->
+  <div class="content">
+    <h1>💰 Ventas realizadas</h1>
+
+    <table>
+      <thead>
+        <tr>
+          <th>ID Venta</th>
+          <th>ID Usuario</th>
+          <th>Fecha</th>
+          <th>Total</th>
+          <th>Factura PDF</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-ventas">
+        <!-- Se llenará con JS -->
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    // --- Toggle barra lateral ---
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // --- Cargar ventas ---
+    async function cargarVentas() {
+      try {
+        const res = await fetch("http://localhost:3000/ventas");
+        const ventas = await res.json();
+        const tbody = document.getElementById("tabla-ventas");
+        tbody.innerHTML = "";
+
+        ventas.forEach(v => {
+          const fila = document.createElement("tr");
+
+          fila.innerHTML = `
+            <td>${v.id}</td>
+            <td>${v.usuario_id}</td>
+            <td>${new Date(v.fecha).toLocaleDateString()}</td>
+            <td>$${v.total.toFixed(2)}</td>
+            <td>
+              ${
+                v.pdf_path
+                  ? `<a href="http://localhost:3000/${v.pdf_path}" target="_blank">
+                       <button class="btn-descargar">📄 Descargar</button>
+                     </a>`
+                  : "—"
+              }
+            </td>
+          `;
+
+          tbody.appendChild(fila);
+        });
+      } catch (err) {
+        console.error("❌ Error cargando ventas:", err);
+      }
+    }
+
+    cargarVentas();
+  </script>
+
+  <script src="ventas.js"></script>
+</body>
+</html>
